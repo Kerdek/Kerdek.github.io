@@ -5,10 +5,10 @@ import { button, text_box } from './ui.js';
 export const prompt = async (title, suggest) => new Promise(async (c) => {
     let value = undefined;
     const ok = () => {
-        value = node.data;
+        value = box.innerText;
         pane.close();
     };
-    const [node, box] = mod(text_box(suggest), ([, e]) => {
+    const [, box] = mod(text_box(suggest), ([, e]) => {
         assign(e.style, {
             margin: '4px',
             flexGrow: '1'
