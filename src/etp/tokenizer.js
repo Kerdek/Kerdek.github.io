@@ -10,9 +10,8 @@ reg_skip = (r, k) => (t) => di(t.match(r), m => !m ? null :
     [m[0], k]));
 export const tokenizer = scanner({
     dt: sym(/^\./),
-    pp: name(/^[a-zA-Z']+/, 'type_text'),
-    pf: name(/^[a-zA-Z0-9\-']+/, 'term_text'),
-    // ws: reg(/^(\s|--[\s\S]*?(\n|$)|\(\*[\s\S]*?(\*\)|$))*/, 'comment'),
+    pp: name(/^[a-zA-Z_']+/, 'type_text'),
+    pf: name(/^[a-zA-Z0-9_\-']+/, 'term_text'),
     nl: reg(/^\n/, 'invalid'),
     wl: reg(/^[^\n\S]+/, 'invalid'),
     ch: reg(/^--[^\n]*/, 'comment'),
